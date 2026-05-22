@@ -1,0 +1,33 @@
+@model User
+
+@{
+    Layout = "_MainLayout";
+}
+
+@section HeadingSection {
+    Edit User
+}
+
+<form method="post" asp-controller="Users" asp-action="Update" asp-route-id="@Model.Id">
+    <div class="my-3">
+        <div class="my-3">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control w-25"/>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="my-3">
+            <label asp-for="Age"></label>
+            <input asp-for="Age" class="form-control w-25"/>
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="my-3">
+            <label asp-for="City"></label>
+            <input asp-for="City" class="form-control w-25"/>
+            <span asp-validation-for="City" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-outline-primary my-3 w-25">Edit</button>
+    </div>
+</form>
